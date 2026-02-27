@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jawad ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:20px;
+  color:#fff;
+  text-align:center;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.page.active{
+  display:flex;
+}
+
+h1,h2{
+  margin:15px 0;
+}
+
+p{
+  max-width:900px;
+  line-height:1.6;
+  font-size:clamp(16px,4vw,18px);
+}
+
+.controls{
+  margin-top:25px;
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff4d6d;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(0.96);
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+.sticker{
+  width:140px;
+  max-width:60vw;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  50%{transform:translateY(-12px)}
+}
+.photo{
+  width:100%;
+  max-width:300px;   /* smaller than 420px */
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  margin:10px;
+}
+
+.photos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page active">
+  <h1>Click Me jawad 🤗</h1>
+  <img src="hug.png" class="sticker">
+  <div class="controls">
+    <button type="button" id="next1">Open My Heart ❤️</button>
+  </div>
+</div>
+
+<div class="page">
+  <h2>Happy Birthday My Love ❤️</h2>
+  <p>
+Happy Birthday to the love of my life❤️<br><br>
+To the one who brought colors to my dull days and sunshine to my gloomy days.
+Today is so special to me because it gave me you.<br><br>
+I know birthdays aren’t a big deal for you, but you are the biggest blessing in my life.
+If I had known that being yours was written in my destiny, I swear I would have waited my whole life just to find you.<br><br>
+Being yours is my favorite thing ever. You’ve made me feel loved without limits and cherished in ways I never imagined.
+Every little memory with you is so precious to my heart.<br><br>
+I promise to love you, take care of you, and stand by you until we’re grey and old together 🥹🤍<br><br>
+Happy Birthday, my forever 🤍
+  </p>
+  <div class="controls">
+    <button type="button" id="prev2">⬅ Back</button>
+    <button type="button" id="next2">Next 💕</button>
+  </div>
+</div>
+
+<div class="page">
+  <h2>“I didn’t believe in magic until I smiled because of you.”🤍</h2>
+  <img src="page3.jpg" class="photo">
+  <div class="controls">
+    <button type="button" id="prev3">⬅ Back</button>
+    <button type="button" id="next3">Next 💖</button>
+  </div>
+</div>
+
+<div class="page">
+  <h2>Every Love Story Is Beautiful, But Ours Is My Favorite 💫</h2>
+  <div class="photos">
+    <img src="eman.PNG" class="photo">
+    <img src="Capture.PNG" class="photo">
+  </div>
+  <div class="controls">
+    <button type="button" id="prev4">⬅ Back</button>
+    <button type="button" id="next4">One Last Thing 💝</button>
+  </div>
+</div>
+
+<div class="page">
+  <h1>I Love You Always byeee💋</h1>
+  <img src="kiss.png" class="sticker">
+  <h2>Happy Birthday Jawad 🎂🤍</h2>
+  <div class="controls">
+    <button type="button" id="prev5">⬅ Back</button>
+  </div>
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let currentPage = 0;
+
+function showPage(index){
+  pages.forEach(p => p.classList.remove("active"));
+  pages[index].classList.add("active");
+}
+
+document.getElementById("next1").onclick = () => { currentPage=1; showPage(currentPage); };
+document.getElementById("next2").onclick = () => { currentPage=2; showPage(currentPage); };
+document.getElementById("next3").onclick = () => { currentPage=3; showPage(currentPage); };
+document.getElementById("next4").onclick = () => { currentPage=4; showPage(currentPage); };
+
+document.getElementById("prev2").onclick = () => { currentPage=0; showPage(currentPage); };
+document.getElementById("prev3").onclick = () => { currentPage=1; showPage(currentPage); };
+document.getElementById("prev4").onclick = () => { currentPage=2; showPage(currentPage); };
+document.getElementById("prev5").onclick = () => { currentPage=3; showPage(currentPage); };
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*18)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
